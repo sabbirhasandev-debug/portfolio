@@ -1,0 +1,43 @@
+:root{--bg:#120b2e;--panel:#ffffff0d;--line:#ffffff1f;--text:#f6f3ff;--mute:#b4abd6;--a:#ff7a59;--b:#9d8cff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:radial-gradient(90vw 70vh at 85% 0,#3b1d72,transparent),var(--bg);background-attachment:fixed;color:var(--text);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+svg.lucide{width:1.15em;height:1.15em;flex:none}
+.wrap{width:min(1140px,92%);margin:auto;padding-bottom:90px}
+#bg{position:fixed;inset:0;z-index:-1}
+nav{position:fixed;z-index:5;top:14px;left:50%;translate:-50%;display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:99px;background:#1b1240cc;backdrop-filter:blur(14px);max-width:94%}
+nav:empty{display:none}nav a{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;font-size:.9rem}
+nav a:hover{background:var(--panel);color:var(--a)}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:90px 0 40px}
+.hero h1{font-size:clamp(3rem,8vw,6.5rem);letter-spacing:-.045em;overflow-wrap:anywhere}
+.hero h3{font-size:clamp(1.3rem,3vw,2rem);color:var(--b);margin:14px 0}.hero p{color:var(--mute);max-width:34rem}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn,.icon{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);background:var(--panel);border-radius:99px;transition:.2s}
+.btn{padding:13px 24px;font-weight:700}.btn.main{background:var(--a);border-color:var(--a);color:#230b05}
+.icon{width:46px;height:46px}.btn:hover,.icon:hover{translate:0 -3px;border-color:var(--a)}
+.photo{justify-self:center;width:min(360px,100%);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:linear-gradient(160deg,var(--b),var(--a));padding:10px}
+.photo img,.photo span{width:100%;height:100%;object-fit:cover;border-radius:50%;display:grid;place-items:center;font:800 7rem 'Bricolage Grotesque',sans-serif}
+section{padding:70px 0;scroll-margin-top:40px}
+h2{display:flex;align-items:center;gap:14px;font-size:clamp(2rem,5vw,3.4rem);margin-bottom:34px}h2 svg{color:var(--a)}
+.about{font-size:clamp(1.2rem,2.4vw,1.7rem);max-width:40ch;white-space:pre-line}
+.chips{display:flex;flex-wrap:wrap;gap:12px}.chips span{display:flex;gap:9px;align-items:center;padding:12px 20px;border:1px solid var(--line);background:var(--panel);border-radius:14px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);background:#1e1547e6;border-radius:26px;overflow:hidden;transition:transform .15s}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}.card div{padding:24px}.card h3{font-size:1.5rem;margin-bottom:8px}
+.card p,.time p{color:var(--mute);white-space:pre-line}.card a{margin-top:16px}
+#projects .card:first-child{grid-column:1/-1}#projects .card:first-child img{aspect-ratio:21/9}
+.time{display:grid;gap:14px}.time article{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:24px;border:1px solid var(--line);background:var(--panel);border-radius:20px}
+.time article>svg{width:30px;height:30px;color:var(--b)}small{color:var(--a)}
+footer{margin-top:60px;padding:40px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:22px;color:var(--mute)}footer span{display:flex;align-items:center;gap:8px}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.photo{order:-1;width:220px}
+nav{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));}nav a span{display:none}nav a{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Paragraphs */
+.about{font-size:1.15rem;line-height:1.85;max-width:70ch;white-space:normal}
+.about p+p,.card p+p,.time p+p{margin-top:14px}
+.card p,.time p{white-space:normal}
+.time article>div{min-width:0}.time p{max-width:70ch}
+.about p,.card div p,.time p{text-align:justify;text-justify:inter-word;hyphens:manual;overflow-wrap:break-word}
+@media(max-width:600px){.about p,.card div p,.time p{text-align:left}}

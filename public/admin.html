@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio admin</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css"></head><body>
+<form id="login" class="box"><i data-lucide="lock"></i><h1>Admin login</h1><label>Password<input type="password" id="pw" required></label><button class="main">Log in</button><p id="err" role="alert"></p></form>
+<div id="app" hidden><aside><b>Portfolio</b><div id="tabs"></div><a href="/" target="_blank"><i data-lucide="eye"></i>View site</a></aside>
+<main><header><h1 id="title"></h1><span id="msg" role="status"></span><button class="main" id="save"><i data-lucide="save"></i>Save changes</button></header><div id="editor"></div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const item = ['title', 'place', 'period', 'text:area'], work = ['title', 'text:area', 'link', 'image:image'];
+const schema = {
+  profile: ['name', 'title', 'tagline', 'about:area', 'photo:image', 'email', 'phone', 'location', 'website', 'resume'],
+  socials: ['label', 'url'], skills: ['name'], projects: work, services: work, experience: item, education: item
+};
+let data = {}, password = '';
+const say = t => { $('#msg').textContent = t; };
+async function api(path, method = 'GET', body) {
+  const r = await fetch('/api/' + path, { method, headers: { 'x-password': password, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Request failed');
+  return j;
+}
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+function field(obj, spec) {
+  const [key, type] = spec.split(':');
+  const input = el(type === 'area' ? 'textarea' : 'input', { value: obj[key] || '', oninput: () => (obj[key] = input.value) });
+  const label = el('label', {}, key === 'url' || key === 'link' || key === 'website' || key === 'resume' ? key + ' (start with https://)' : key, input);
+  const preview = el('img', { alt: '' });
+  if (obj[key] && type === 'image') preview.src = obj[key];
+  if (type === 'area' || type === 'image') label.className = 'wide';
+  if (type === 'image') label.append(preview, el('input', { type: 'file', accept: 'image/*', onchange: async e => {
+    try {
+      say('Uploading…');
+      const s = await api('sign', 'POST'), f = new FormData();
+      for (const k of ['folder', 'timestamp', 'signature', 'api_key']) f.append(k, s[k]);
+      f.append('file', e.target.files[0]);
+      const j = await (await fetch(`https://api.cloudinary.com/v1_1/${s.cloud}/image/upload`, { method: 'POST', body: f })).json();
+      if (!j.secure_url) throw new Error(j.error?.message || 'Upload failed');
+      input.value = obj[key] = j.secure_url; preview.src = j.secure_url; touch();
+      say('Uploaded. Press Save changes.');
+    } catch (err) { say(err.message); }
+  } }));
+  return label;
+}
+const icon = { profile: 'user', socials: 'share-2', skills: 'zap', projects: 'layout-grid', services: 'wrench', experience: 'briefcase', education: 'graduation-cap' };
+let tab = 'profile', dirty = false, open = null;
+const ic = n => { const i = el('i'); i.dataset.lucide = n; return i; };
+const touch = () => { dirty = true; say('Unsaved changes'); };
+const button = (name, text, onclick, label = text) => el('button', { type: 'button', onclick, title: label, ariaLabel: label }, ic(name), text);
+function render() {
+  $('#tabs').replaceChildren(...Object.keys(schema).map(k => {
+    const b = button(icon[k], k, () => { tab = k; open = null; render(); });
+    if (k === tab) b.className = 'on';
+    return b;
+  }));
+  $('#title').textContent = tab;
+  const fields = schema[tab];
+  const form = obj => el('div', { className: 'fields' }, ...fields.map(f => field(obj, f)));
+  if (tab === 'profile') $('#editor').replaceChildren(el('div', { className: 'box' }, form(data.profile ||= {})));
+  else {
+    const list = data[tab] ||= [];
+    const move = (i, to) => { [list[i], list[to]] = [list[to], list[i]]; open = null; touch(); render(); };
+    $('#editor').replaceChildren(...list.map((obj, i) => {
+      const up = button('arrow-up', '', () => move(i, i - 1), 'Move up'), down = button('arrow-down', '', () => move(i, i + 1), 'Move down');
+      up.disabled = !i; down.disabled = i === list.length - 1;
+      const del = button('trash-2', 'Delete', () => {
+        if (del.dataset.sure) { list.splice(i, 1); open = null; touch(); render(); }
+        else { del.dataset.sure = 1; del.lastChild.textContent = 'Press again to delete'; }
+      });
+      del.className = 'danger';
+      return el('details', { className: 'box', open: open === obj, ontoggle: e => { if (e.target.open) open = obj; } },
+        el('summary', {}, ic(icon[tab]), obj.title || obj.name || obj.label || 'New item'), form(obj), el('div', { className: 'tools' }, up, down, del));
+    }), button('plus', 'Add item', () => { list.push(open = {}); touch(); render(); }));
+    if (!list.length) $('#editor').prepend(el('p', {}, 'Nothing here yet. Add your first item.'));
+  }
+  window.lucide?.createIcons();
+}
+$('#editor').addEventListener('input', touch);
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  password = $('#pw').value;
+  try { await api('check'); data = await api('content'); $('#login').hidden = true; $('#app').hidden = false; render(); }
+  catch (err) { $('#err').textContent = err.message; }
+};
+$('#save').onclick = async () => {
+  try { say('Saving…'); await api('content', 'PUT', data); dirty = false; say('Saved'); } catch (e) { say(e.message); }
+};
+onbeforeunload = e => { if (dirty) e.preventDefault(); };
+window.lucide?.createIcons();
+</script></body></html>

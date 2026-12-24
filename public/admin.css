@@ -1,0 +1,18 @@
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{background:#f4f3fa;color:#1d1836;font:15px/1.5 Manrope,system-ui,sans-serif}
+svg.lucide{width:18px;height:18px;flex:none}h1,#tabs button{text-transform:capitalize}
+button,aside a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid #ddd9ee;border-radius:10px;background:#fff;color:inherit;font:700 14px Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.35;cursor:default}.main{background:#5b45e0;border-color:#5b45e0;color:#fff;justify-content:center}.danger{color:#b3261e;margin-left:auto}
+.box{background:#fff;border:1px solid #e4e1f2;border-radius:16px;padding:22px;margin-bottom:14px}
+#login{width:min(380px,92%);margin:12vh auto;display:grid;gap:16px}
+#app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:#17112f;color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+#tabs{display:flex;flex-direction:column;gap:4px}aside button,aside a{background:none;border:0;color:#c9c3e8}aside button.on{background:#5b45e0;color:#fff}
+main{padding:0 clamp(14px,4vw,40px) 60px;width:100%;max-width:880px}
+header{position:sticky;top:0;z-index:2;background:#f4f3fa;padding:18px 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px}header h1{margin-right:auto}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}label{display:block;font-weight:700;text-transform:capitalize}.wide{grid-column:1/-1}
+input,textarea{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #d5d1e8;border-radius:10px;font:400 15px Manrope,system-ui,sans-serif}textarea{min-height:110px}
+label img{max-width:180px;margin-top:10px;border-radius:10px}label img:not([src]){display:none}
+summary{display:flex;gap:10px;align-items:center;font-weight:800;cursor:pointer}details[open] summary{margin-bottom:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}:focus-visible{outline:2px solid #ff7a59;outline-offset:2px}
+@media(max-width:720px){#app{display:block}aside{position:static;height:auto}#tabs{flex-direction:row;overflow-x:auto}.fields{grid-template-columns:1fr}}

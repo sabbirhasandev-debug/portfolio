@@ -1,0 +1,2 @@
+{"name":"portfolio","type":"module","scripts":{"start":"node server.js"},
+"dependencies":{"@neondatabase/serverless":"^0.10.4","cloudinary":"^2.5.1","dotenv":"^16.4.7","express":"^4.21.2"},"engines":{"node":">=20"}}
